@@ -14,8 +14,10 @@ export interface ClientListItemView {
 export interface ClientKeyView {
   id: string;
   accessKey: string;
-  /** 4 ตัวท้ายของ secret ไว้เทียบว่าเป็นคู่ไหน — ตัวเต็มเก็บเป็น hash ดูย้อนหลังไม่ได้ */
+  /** 4 ตัวท้ายของ secret ไว้เทียบว่าเป็นคู่ไหน — ตัวเต็มขอแยกผ่าน `ClientKeySecretView` เท่านั้น */
   secretLast4: string;
+  /** เปิดดู secret ตัวเต็มได้ไหม · `false` = ยกเลิกแล้ว หรือออกก่อนที่ระบบจะเก็บแบบเข้ารหัส */
+  secretViewable: boolean;
   createdAt: string;
   lastUsedAt: string | null;
   revokedAt: string | null;
@@ -35,10 +37,16 @@ export interface ClientView {
   updatedAt: string;
 }
 
-/** คำตอบตอนออก key ใหม่ — `secretKey` ถูกส่งออกครั้งนี้ครั้งเดียว */
+/** คำตอบตอนออก key ใหม่ */
 export interface IssuedClientKeyView {
   id: string;
   accessKey: string;
+  secretKey: string;
+}
+
+/** คำตอบตอนกดดู secret ของ key เดิม — ทุกครั้งถูกบันทึกในประวัติการใช้งาน */
+export interface ClientKeySecretView {
+  id: string;
   secretKey: string;
 }
 

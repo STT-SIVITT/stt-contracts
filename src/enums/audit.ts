@@ -12,6 +12,8 @@ export const AuditAction = {
   ISSUE_KEY: 'ISSUE_KEY',
   /** เพิกถอน access key ของ client */
   REVOKE_KEY: 'REVOKE_KEY',
+  /** เปิดดู secret_key ของ client */
+  VIEW_SECRET: 'VIEW_SECRET',
 } as const;
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction];
 export const AUDIT_ACTIONS = Object.values(AuditAction) as readonly AuditAction[];
