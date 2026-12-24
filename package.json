@@ -1,0 +1,24 @@
+{
+  "name": "@stt/contracts",
+  "version": "0.1.0",
+  "description": "STT — enum, สิทธิ์, error code และชนิดข้อมูลที่ API กับเว็บใช้ร่วมกัน",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=24.24.0 <25"
+  }
+}
